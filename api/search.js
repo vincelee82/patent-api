@@ -14,7 +14,7 @@ import { XMLParser } from "fast-xml-parser";
 const KIPRIS_URL =
   "https://plus.kipris.or.kr/kipo-api/kipi/patUtiModInfoSearchSevice/getWordSearch";
 
-const parser = new XMLParser({ ignoreAttributes: true, trimValues: true });
+const parser = new XMLParser({ ignoreAttributes: true, trimValues: true, parseTagValue: false });
 
 // XML 문자열 -> 항목 배열. 오류 응답이면 Error 를 던진다.
 export function parseKipris(xml) {
@@ -23,7 +23,7 @@ export function parseKipris(xml) {
 
   const h = root.header ?? {};
   const code = String(h.resultCode ?? "").trim();
-  if (String(h.successYN ?? "").toUpperCase() === "N" || !["", "00"].includes(code)) {
+  if (String(h.successYN ?? "").toUpperCase() === "N" || !["", "0", "00"].includes(code)) {
     throw new Error(`KIPRIS 오류 응답: resultCode=${code}, resultMsg=${h.resultMsg ?? ""}`);
   }
   let items = root.body?.items;
